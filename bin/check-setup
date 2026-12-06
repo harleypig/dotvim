@@ -123,9 +123,9 @@ checks[ansible]='check_ansible'
 check_docker() {
   executable 'docker' || return 0
 
-  if ! executable 'docker_lint'; then
-    install_msg 'docker_lint' "$(os_pkg 'docker-lint' 'https://github.com/projectatomic/dockerfile_lint')"
-  fi
+  # An npm package on every OS, so the hint is npm's rather than install_msg's.
+  executable 'dockerfile_lint' \
+    || warn 'dockerfile_lint not installed: npm install -g dockerfile_lint'
 
   if ! executable 'hadolint'; then
     install_msg 'hadolint' "$(os_pkg 'hadolint' 'https://github.com/hadolint/hadolint')"

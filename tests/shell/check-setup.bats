@@ -88,8 +88,15 @@ on_os() {
 @test "reports docker linters missing when docker is present" {
   stub docker
   check_setup
-  assert_output --partial 'docker_lint not installed:'
+  assert_line 'dockerfile_lint not installed: npm install -g dockerfile_lint'
   assert_output --partial 'hadolint not installed:'
+}
+
+@test "says nothing about dockerfile_lint when it is installed" {
+  stub docker
+  stub dockerfile_lint
+  check_setup
+  refute_output --partial 'dockerfile_lint'
 }
 
 @test "runs every check, in name order" {
