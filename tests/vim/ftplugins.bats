@@ -46,7 +46,7 @@ EOF
     echo 'messages clear'
     echo "setlocal filetype=$1"
     cat
-    echo "for s:line in split(execute('messages'), \"\\n\")"
+    printf '%s\n' "for s:line in split(execute('messages'), \"\\n\")"
     echo "  echo 'message: ' . s:line"
     echo 'endfor'
     echo 'redir END'

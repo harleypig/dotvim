@@ -35,7 +35,7 @@ run_vim() {
     echo "redir! > $report"
     echo 'messages clear'
     cat
-    echo "for s:line in split(execute('messages'), \"\\n\")"
+    printf '%s\n' "for s:line in split(execute('messages'), \"\\n\")"
     echo "  echo 'message: ' . s:line"
     echo 'endfor'
     echo 'redir END'
