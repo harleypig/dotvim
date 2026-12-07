@@ -20,12 +20,12 @@ Install via package manager (`bin/post-clone` installs it):
 
 ## Configuration Files Used
 
-* [`ale.vim`][ale.vim] - Sets gawk as ALE's linter for the `awk` filetype.
+* [`awk.vim`][awk.vim] - Sets gawk as the buffer's ALE linter.
 
 ## Linting and Static Analysis
 
 * **Tool**: `gawk` via `ALE`
-* **Configuration**: `g:ale_linters.awk` in `ale.vim`. ALE adds a
+* **Configuration**: `b:ale_linters` in `awk.vim`. ALE adds a
     `BEGIN { exit }` rule to the script and gives it `/dev/null` as input:
     gawk parses the script and stops before running any of it. What
     comes back is syntax errors and the lint warnings gawk gives while
@@ -51,4 +51,4 @@ The following features use default settings or are not applicable:
 * Version Control Integration (uses global Git integration)
 * Comment Support (Vim's default)
 
-[ale.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/plugin/ale.vim
+[awk.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/after/ftplugin/awk.vim

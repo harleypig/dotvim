@@ -30,13 +30,13 @@ gem install sqlint
 
 ## Configuration Files Used
 
-* [`ale.vim`][ale.vim] - Sets sqlint as ALE's linter and sqlformat as its
-    fixer for the `sql` filetype.
+* [`sql.vim`][sql.vim] - Sets sqlint as the buffer's ALE linter and
+    sqlformat as its fixer.
 
 ## Linting and Static Analysis
 
 * **Tool**: `sqlint` via `ALE`
-* **Configuration**: `g:ale_linters.sql` in `ale.vim`. sqlint has no support
+* **Configuration**: `b:ale_linters` in `sql.vim`. sqlint has no support
     for non-standard dialects such as MySQL, so their syntax can be reported
     as errors.
 * **Usage**: Runs as you type. Problems show in the gutter and the quickfix
@@ -45,7 +45,7 @@ gem install sqlint
 ## Formatting and Beautification
 
 * **Tool**: `sqlformat` via `ALE`, on save
-* **Configuration**: `g:ale_fixers.sql` in `ale.vim`. No options are passed
+* **Configuration**: `b:ale_fixers` in `sql.vim`. No options are passed
     to it, so it does not reindent statements or change keyword case; it
     removes trailing whitespace and trailing blank lines.
 * **Usage**: Naming a fixer for SQL replaces the global fixers for it, so
@@ -67,4 +67,4 @@ The following features use default settings or are not applicable:
 * Version Control Integration (uses global Git integration)
 * Comment Support (Vim's default)
 
-[ale.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/plugin/ale.vim
+[sql.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/after/ftplugin/sql.vim

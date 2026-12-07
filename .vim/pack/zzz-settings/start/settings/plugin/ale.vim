@@ -24,33 +24,9 @@ let g:ale_fixers = { '*': ['remove_trailing_lines', 'trim_whitespace'] }
 
 " ----------------------------------------------------------------------------
 " Language-specific linters and fixers
-" TODO: Consider moving these to their own ftplugin files
-
-" Initialize linters dictionary if it doesn't exist
-if !exists('g:ale_linters')
-  let g:ale_linters = {}
-endif
-
-" awk
-" TODO: Move to ftplugin/awk.vim
-let g:ale_linters.awk = ['gawk']
-
-" dockerfile
-" TODO: Move to ftplugin/dockerfile.vim
-let g:ale_linters.dockerfile = ['hadolint']
-
-" powershell
-" TODO: Move to ftplugin/ps1.vim
-let g:ale_linters.ps1 = ['powershell']
-
-" sql
-" TODO: Move to ftplugin/sql.vim
-let g:ale_linters.sql = ['sqlint']
-let g:ale_fixers.sql = ['sqlformat']
-
-" systemd
-" TODO: Move to ftplugin/systemd.vim
-let g:ale_linters.systemd = ['systemd-analyze']
+"
+" Each language sets its own, as b:ale_linters and b:ale_fixers, in its
+" after/ftplugin/<filetype>.vim.
 
 " jsonc, toml and help have no linter here: jsonlint, tomllint and
 " vimhelplint are not ALE linters for them (#100 - nonexistent linter

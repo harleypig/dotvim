@@ -74,8 +74,8 @@ Configuration for ALE and CoC is managed through the following files:
 
 * [`ale.vim` (early)][early-ale.vim] - ALE settings that must be in place
     before ALE loads; most of ALE's behaviour is set here.
-* [`ale.vim` (late)][ale.vim] - ALE's global fixers and the linter and fixer
-    lists for file types that have no `after/ftplugin/` file yet.
+* [`ale.vim` (late)][ale.vim] - ALE's global fixers. Each file type's linter
+    and fixer lists are in its `after/ftplugin/` file.
 * [`maps.vim`][maps.vim] - the `<leader>fb` mapping, among others.
 * [`coc.vim`][coc.vim] - Contains
     CoC-specific Vimscript settings.
@@ -132,16 +132,15 @@ The early `ale.vim` sets how ALE behaves:
     interface.
 * Automatic fixing on file save is enabled.
 
-The late `ale.vim` holds what ALE runs:
+The late `ale.vim` holds the global fixers. For every file type with no
+fixers of its own, they remove trailing blank lines at the end of the file
+and trailing whitespace. ALE runs these only when nothing names fixers for
+the file type, so a file type that has its own, such as shell, does not get
+them.
 
-* For every file type with no fixers of its own, the fixers remove trailing
-    blank lines at the end of the file and trailing whitespace. ALE runs
-    these only when nothing names fixers for the file type, so a file type
-    that has its own, such as shell, does not get them.
-* The linters for awk, Dockerfile, PowerShell, SQL and systemd, and the
-    fixer for SQL. Other file types, Markdown and JSONC among them, set
-    theirs in their `after/ftplugin/` file. JSONC, TOML and Vim help have no
-    linter, so ALE lints none of them.
+Each file type's linters, and its fixers where it has its own, are set in
+its `after/ftplugin/` file. JSONC, TOML and Vim help have no linter, so ALE
+lints none of them.
 
 `<leader>fb` runs ALE's fixers on the current buffer (`<Plug>(ale_fix)`). It
 is defined in `maps.vim`, not in either `ale.vim`.

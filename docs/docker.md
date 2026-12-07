@@ -34,7 +34,8 @@ sudo install -m 755 hadolint-linux-x86_64 /usr/local/bin/hadolint
 
 ## Configuration Files Used
 
-* [`ale.vim`][ale.vim] - Sets hadolint as ALE's linter for Dockerfiles.
+* [`dockerfile.vim`][dockerfile.vim] - Sets hadolint as the buffer's ALE
+    linter.
 
 ## Syntax Highlighting
 
@@ -46,7 +47,7 @@ syntax highlighting.
 * **Tools**: `dockerfile-language-server` via `coc-docker`, and `hadolint`
     via `ALE`
 * **Configuration**: The language server uses coc-docker's defaults;
-    hadolint is set in `ale.vim`
+    hadolint is set in `dockerfile.vim`
 * **Usage**: Both report to ALE, which shows the problems in the gutter and
     the quickfix list (see [The Gutter](gutter.md))
 * **Features**: Syntax validation, best practices checking
@@ -71,4 +72,4 @@ The following features use default settings without additional configuration:
 * Filetype Detection (handled by `vim-polyglot`)
 
 [dockerfile-language-server-nodejs]: https://github.com/rcjsuen/dockerfile-language-server-nodejs
-[ale.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/plugin/ale.vim
+[dockerfile.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/after/ftplugin/dockerfile.vim

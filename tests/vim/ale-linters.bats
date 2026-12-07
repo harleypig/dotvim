@@ -2,9 +2,9 @@
 
 # Every linter our settings name for ALE is one the checked-out ALE defines,
 # and none of them is an LSP linter while ALE's LSP support is switched off,
-# so no configured linter is silently skipped. The global list in the late
-# ale.vim is checked whole, and each ftplugin's buffer-local list with its
-# filetype set.
+# so no configured linter is silently skipped. Each ftplugin's buffer-local
+# list is checked with its filetype set; the late ale.vim sets no global
+# list, which ale-values.bats asserts.
 #
 # Vim runs headless through helpers/vim.bash.
 
@@ -82,21 +82,15 @@ EOF
 
 ##############################################################################
 #-----------------------------------------------------------------------------
-@test "every linter in g:ale_linters is one ALE defines" {
-  cat > "$BATS_TEST_TMPDIR/body.vim" <<'EOF'
-echo 'filetypes=' . len(g:ale_linters)
-for [s:ft, s:names] in items(g:ale_linters)
-  call Check(s:ft, s:names)
-endfor
-EOF
+@test "the awk ftplugin names no linter ALE lacks" {
+  assert_buffer_linters awk
+  assert_line 'linter=gawk'
+}
 
-  start_vim "$BATS_TEST_TMPDIR/body.vim"
-
-  # Guards against a vacuous pass: the loop ran over a non-empty list.
-  refute_line 'filetypes=0'
-  assert_line --partial 'checked='
-  refute_line --partial 'bad='
-  refute_line --partial 'lsp='
+#-----------------------------------------------------------------------------
+@test "the dockerfile ftplugin names no linter ALE lacks" {
+  assert_buffer_linters dockerfile
+  assert_line 'linter=hadolint'
 }
 
 #-----------------------------------------------------------------------------
@@ -108,6 +102,26 @@ EOF
 @test "the vim ftplugin names no linter ALE would skip" {
   assert_buffer_linters vim
   assert_line 'linter=vint'
+}
+
+#-----------------------------------------------------------------------------
+@test "the ps1 ftplugin names no linter ALE lacks" {
+  assert_buffer_linters ps1
+  assert_line 'linter=powershell'
+}
+
+#-----------------------------------------------------------------------------
+@test "the sql ftplugin names no linter ALE lacks" {
+  assert_buffer_linters sql
+  assert_line 'linter=sqlint'
+}
+
+#-----------------------------------------------------------------------------
+# ALE names this linter systemd_analyze and takes systemd-analyze as an
+# alias of it.
+@test "the systemd ftplugin names no linter ALE lacks" {
+  assert_buffer_linters systemd
+  assert_line 'linter=systemd-analyze'
 }
 
 #-----------------------------------------------------------------------------

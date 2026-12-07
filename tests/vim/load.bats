@@ -225,7 +225,7 @@ EOF
   assert_line "fixers[json]=['jq']"
   assert_line "fixers[jsonc]=['jq']"
   assert_line "fixers[markdown]='missing'"
-  assert_line "fixers[sql]=['sqlformat']"
+  assert_line "fixers[sql]='missing'"
   assert_no_error_message
 
   # A buffer-local setting would hide the dictionary from ALE.
