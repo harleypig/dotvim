@@ -2,9 +2,10 @@
 
 # The values our two ale.vim files give ALE. The early file's must already
 # be set when ALE's plugin starts loading, since ALE fills in a default for
-# any it does not find; the late file's global linters and fixers must
-# still be whole after a buffer of every filetype we have an ftplugin for
-# has been opened (#77 - one ftplugin wiped another's fixers).
+# any it does not find. The late file sets the global fixers and no global
+# linters, each filetype's being in its ftplugin, and both must still be
+# whole after a buffer of every filetype we have an ftplugin for has been
+# opened (#77 - one ftplugin wiped another's fixers).
 # ale-settings.bats and ale-linters.bats check the LSP switch and that each
 # linter name is one ALE defines.
 #
@@ -95,15 +96,16 @@ echo 'linters=' . string(sort(items(g:ale_linters)))
 echo 'fixers=' . string(g:ale_fixers)
 EOF
 
-  assert_line "linters=[['awk', ['gawk']], ['dockerfile', ['hadolint']], ['ps1', ['powershell']], ['sql', ['sqlint']], ['systemd', ['systemd-analyze']]]"
-  assert_line "fixers={'*': ['remove_trailing_lines', 'trim_whitespace'], 'sql': ['sqlformat']}"
+  assert_line 'linters=[]'
+  assert_line "fixers={'*': ['remove_trailing_lines', 'trim_whitespace']}"
 }
 
 #-----------------------------------------------------------------------------
 # The filetypes are the names of our ftplugin files, so a new one is
 # covered without being listed here. Each gets a window of its own: leaving
 # a java buffer unloaded runs Vim's own java ftplugin clean-up, which raises
-# errors that are not ours.
+# errors that are not ours. The windows are in tab pages, since headless
+# Vim's screen has no room for a dozen split ones (E36).
 @test "every ftplugin leaves the global linters and fixers whole" {
   local file filetypes=()
 
@@ -120,18 +122,16 @@ EOF
 
   run_vim <<EOF
 for s:ft in [$list]
-  new
+  tabnew
   execute 'setlocal filetype=' . s:ft
   echo 'opened=' . s:ft
 endfor
 echo 'linters=' . string(sort(items(g:ale_linters)))
 echo 'star=' . string(get(g:ale_fixers, '*', 'missing'))
-echo 'sql=' . string(get(g:ale_fixers, 'sql', 'missing'))
 EOF
 
   assert_line 'opened=java'
   assert_line 'opened=yaml'
-  assert_line "linters=[['awk', ['gawk']], ['dockerfile', ['hadolint']], ['ps1', ['powershell']], ['sql', ['sqlint']], ['systemd', ['systemd-analyze']]]"
+  assert_line 'linters=[]'
   assert_line "star=['remove_trailing_lines', 'trim_whitespace']"
-  assert_line "sql=['sqlformat']"
 }

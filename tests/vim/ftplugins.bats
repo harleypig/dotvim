@@ -130,6 +130,64 @@ EOF
 }
 
 #-----------------------------------------------------------------------------
+# The next five name ALE's linter, and for SQL its fixer, for the buffer
+# alone (#156 - out of the late ale.vim). A b:ale_fixers would replace the
+# global '*' fixers, so the four that have none must leave it unset.
+@test "awk: gawk lints it, and the global fixers apply" {
+  with_filetype awk <<'EOF'
+call Show('b:ale_linters')
+call Show('b:ale_fixers')
+EOF
+
+  assert_line "b:ale_linters=['gawk']"
+  assert_line 'b:ale_fixers=unset'
+}
+
+#-----------------------------------------------------------------------------
+@test "dockerfile: hadolint lints it, and the global fixers apply" {
+  with_filetype dockerfile <<'EOF'
+call Show('b:ale_linters')
+call Show('b:ale_fixers')
+EOF
+
+  assert_line "b:ale_linters=['hadolint']"
+  assert_line 'b:ale_fixers=unset'
+}
+
+#-----------------------------------------------------------------------------
+@test "ps1: powershell lints it, and the global fixers apply" {
+  with_filetype ps1 <<'EOF'
+call Show('b:ale_linters')
+call Show('b:ale_fixers')
+EOF
+
+  assert_line "b:ale_linters=['powershell']"
+  assert_line 'b:ale_fixers=unset'
+}
+
+#-----------------------------------------------------------------------------
+@test "sql: sqlint lints it, and sqlformat alone fixes it" {
+  with_filetype sql <<'EOF'
+call Show('b:ale_linters')
+call Show('b:ale_fixers')
+EOF
+
+  assert_line "b:ale_linters=['sqlint']"
+  assert_line "b:ale_fixers=['sqlformat']"
+}
+
+#-----------------------------------------------------------------------------
+@test "systemd: systemd-analyze lints it, and the global fixers apply" {
+  with_filetype systemd <<'EOF'
+call Show('b:ale_linters')
+call Show('b:ale_fixers')
+EOF
+
+  assert_line "b:ale_linters=['systemd-analyze']"
+  assert_line 'b:ale_fixers=unset'
+}
+
+#-----------------------------------------------------------------------------
 # Vim's own python ftplugin indents by four; ours overrides it.
 @test "python: two-space indents, expanded" {
   with_filetype python <<'EOF'
