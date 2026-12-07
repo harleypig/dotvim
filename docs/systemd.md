@@ -18,13 +18,13 @@ There is no language server and no formatter.
 
 ## Configuration Files Used
 
-* [`ale.vim`][ale.vim] - Sets `systemd-analyze` as ALE's linter for the
-    `systemd` filetype.
+* [`systemd.vim`][systemd.vim] - Sets `systemd-analyze` as the buffer's ALE
+    linter.
 
 ## Linting and Static Analysis
 
 * **Tool**: `systemd-analyze` via `ALE`
-* **Configuration**: `g:ale_linters.systemd` in `ale.vim`. ALE runs
+* **Configuration**: `b:ale_linters` in `systemd.vim`. ALE runs
     `systemd-analyze --user verify` on the file, which checks every unit as
     the user's service manager would load it, including one meant for the
     system. Each problem it reports is shown as a warning.
@@ -51,4 +51,4 @@ The following features use default settings or are not applicable:
 * Comment Support (Vim's default)
 
 [systemd-analyze]: https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html
-[ale.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/plugin/ale.vim
+[systemd.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/after/ftplugin/systemd.vim

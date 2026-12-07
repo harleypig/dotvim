@@ -22,13 +22,12 @@ Install manually; `bin/post-clone` does not install it:
 
 ## Configuration Files Used
 
-* [`ale.vim`][ale.vim] - Sets `powershell` as ALE's linter for the `ps1`
-    filetype.
+* [`ps1.vim`][ps1.vim] - Sets `powershell` as the buffer's ALE linter.
 
 ## Linting and Static Analysis
 
 * **Tool**: ALE's `powershell` linter, which runs `pwsh`
-* **Configuration**: `g:ale_linters.ps1` in `ale.vim`. Vim gives `.ps1`,
+* **Configuration**: `b:ale_linters` in `ps1.vim`. Vim gives `.ps1`,
     `.psd1`, `.psm1` and `.pssc` files the `ps1` filetype, which ALE treats
     as PowerShell. ALE starts `pwsh -NoProfile` on a temporary copy of the
     buffer and has PowerShell parse it into a script block without running
@@ -56,4 +55,4 @@ The following features use default settings or are not applicable:
 * Comment Support (Vim's default)
 
 [install]: https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux
-[ale.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/plugin/ale.vim
+[ps1.vim]: https://github.com/harleypig/dotvim/blob/master/.vim/pack/zzz-settings/start/settings/after/ftplugin/ps1.vim
